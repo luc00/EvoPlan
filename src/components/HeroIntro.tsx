@@ -7,10 +7,10 @@ interface HeroIntroProps {
   onEnter: () => void;
 }
 
-const DEFAULT_INTRO_URL = '/api/intro';
+const DEFAULT_FRAMER_URL = 'https://smooth-symptoms-034746.framer.app';
 
 export const HeroIntro: React.FC<HeroIntroProps> = ({
-  framerUrl = DEFAULT_INTRO_URL,
+  framerUrl = DEFAULT_FRAMER_URL,
   onEnter,
 }) => {
   return (
@@ -21,17 +21,22 @@ export const HeroIntro: React.FC<HeroIntroProps> = ({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed inset-0 z-50 flex h-[100dvh] w-screen items-center justify-center overflow-hidden bg-[#0A0A0A]"
+      style={{ clipPath: 'inset(0)' }}
+      className="fixed inset-0 z-50 h-[100dvh] w-screen overflow-hidden bg-[#0A0A0A]"
     >
       {/*
-        Served via same-origin /api/intro proxy which strips and permanently hides
-        the "Made in Framer" badge across mobile and desktop while keeping native
-        scrolling, animations, and exact 100vw x 100dvh centering intact.
+        Load the original Framer template directly so it always renders reliably
+        across dev, shared preview, desktop, and mobile. Extending the bottom edge
+        140px past the clipped viewport (with -40px top offset for balanced framing)
+        guarantees the fixed 58px "Made in Framer" badge stays completely outside
+        every screen (82px+ below the bottom edge) while preserving native scrolling
+        and original animations.
       */}
       <iframe
         src={framerUrl}
         title="Esperienza introduttiva EvoPlan"
-        className="pointer-events-auto block h-full w-full shrink-0 border-0 bg-[#0A0A0A]"
+        style={{ height: 'calc(100% + 180px)', top: '-40px' }}
+        className="pointer-events-auto absolute inset-x-0 block w-full border-0 bg-[#0A0A0A]"
         allow="accelerometer; autoplay; fullscreen; gyroscope"
         loading="eager"
       />
