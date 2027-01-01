@@ -7,10 +7,10 @@ interface HeroIntroProps {
   onEnter: () => void;
 }
 
-const DEFAULT_FRAMER_URL = 'https://smooth-symptoms-034746.framer.app';
+const DEFAULT_INTRO_URL = '/api/intro';
 
 export const HeroIntro: React.FC<HeroIntroProps> = ({
-  framerUrl = DEFAULT_FRAMER_URL,
+  framerUrl = DEFAULT_INTRO_URL,
   onEnter,
 }) => {
   return (
@@ -21,24 +21,23 @@ export const HeroIntro: React.FC<HeroIntroProps> = ({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed inset-0 z-50 flex h-screen w-screen items-center justify-center overflow-hidden bg-[#0A0A0A]"
+      className="fixed inset-0 z-50 flex h-[100dvh] w-screen items-center justify-center overflow-hidden bg-[#0A0A0A]"
     >
       {/*
-        Centered symmetrically at 100vw x (100vh + 140px) inside the overflow-hidden
-        flexbox viewport so the Framer template remains dead-center while its internal
-        scrolling and original animations run freely and the bottom-right
-        "Made in Framer" badge stays clipped below the viewport edge.
+        Served via same-origin /api/intro proxy which strips and permanently hides
+        the "Made in Framer" badge across mobile and desktop while keeping native
+        scrolling, animations, and exact 100vw x 100dvh centering intact.
       */}
       <iframe
         src={framerUrl}
         title="Esperienza introduttiva EvoPlan"
-        className="pointer-events-auto block h-[calc(100vh+140px)] w-screen shrink-0 border-0 bg-[#0A0A0A]"
+        className="pointer-events-auto block h-full w-full shrink-0 border-0 bg-[#0A0A0A]"
         allow="accelerometer; autoplay; fullscreen; gyroscope"
         loading="eager"
       />
 
-      {/* Minimalist white CTA centered at the bottom */}
-      <div className="pointer-events-auto absolute bottom-8 left-1/2 z-20 -translate-x-1/2">
+      {/* Minimalist white CTA centered at the bottom with safe-area support */}
+      <div className="pointer-events-auto absolute bottom-[max(2rem,env(safe-area-inset-bottom))] left-1/2 z-20 -translate-x-1/2">
         <button
           type="button"
           onClick={onEnter}
